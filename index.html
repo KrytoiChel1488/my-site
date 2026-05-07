@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Технологии создания сайтов</title>
+    <style>
+        /* Общие стили и форматирование */
+        :root {
+            --bg: #f4f6fb;
+            --card: #ffffff;
+            --primary: #2b5876;
+            --accent: #4ecdc4;
+            --text: #2d3436;
+            --light-text: #636e72;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --radius: 16px;
+            --transition: 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Навигация */
+        nav {
+            background: white;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        nav a {
+            text-decoration: none;
+            font-weight: 600;
+            color: var(--primary);
+            padding: 0.6rem 1.4rem;
+            border-radius: 30px;
+            transition: var(--transition);
+            font-size: 1.1rem;
+            letter-spacing: 0.3px;
+        }
+
+        nav a:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Секции-страницы */
+        .page {
+            max-width: 1100px;
+            margin: 2.5rem auto;
+            padding: 2rem 2.5rem;
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            flex: 1;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 2.7rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+            border-left: 6px solid var(--accent);
+            padding-left: 1.5rem;
+        }
+
+        h2 {
+            font-size: 1.9rem;
+            color: var(--primary);
+            margin: 2rem 0 1rem;
+            border-bottom: 3px solid var(--accent);
+            display: inline-block;
+            padding-bottom: 0.3rem;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            color: #1e3c4f;
+            margin: 1.5rem 0 0.8rem;
+        }
+
+        p, li {
+            font-size: 1.1rem;
+            color: var(--light-text);
+            margin-bottom: 1rem;
+        }
+
+        ul, ol {
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: #f8faff;
+            padding: 1.8rem;
+            border-radius: var(--radius);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            transition: var(--transition);
+            border-top: 4px solid var(--accent);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0 1rem;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            padding: 1rem 1.2rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 1rem 1.2rem;
+            border-bottom: 1px solid #e2e8f0;
+            background: white;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: #f0f7ff;
+        }
+
+        /* Иллюстрации SVG */
+        .illustration-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            margin: 2.5rem 0;
+        }
+
+        svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .svg-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .svg-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 35px rgba(0,0,0,0.12);
+        }
+
+        .svg-caption {
+            margin-top: 0.8rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 600px) {
+            nav {
+                gap: 1rem;
+                padding: 1rem;
+            }
+            nav a {
+                font-size: 0.95rem;
+                padding: 0.5rem 1rem;
+            }
+            .page {
+                padding: 1.5rem;
+                margin: 1rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация между страницами -->
+    <nav>
+        <a href="#home">🏠 Главная</a>
+        <a href="#languages">📚 Языки программирования</a>
+        <a href="#illustrations">🎨 Иллюстрации</a>
+    </nav>
+
+    <!-- Страница 1: Главная (технологии создания сайтов) -->
+    <section id="home" class="page">
+        <h1>🌐 Как создаются сайты: основные технологии</h1>
+        <p>Современный сайт – это результат взаимодействия множества технологий. Мы разделим их на три большие группы: фронтенд (интерфейс), бэкенд (серверная логика) и платформенные решения (CMS и конструкторы).</p>
+
+        <div class="grid">
+            <div class="card">
+                <h3>🖥️ Фронтенд</h3>
+                <p>Всё, что видит пользователь в браузере. Верстка, стили, интерактивность.</p>
+                <ul>
+                    <li><strong>HTML</strong> – разметка страницы</li>
+                    <li><strong>CSS</strong> – визуальное оформление, анимации</li>
+                    <li><strong>JavaScript</strong> – динамика, реакции на действия</li>
+                    <li>Фреймворки: React, Vue, Angular</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>⚙️ Бэкенд</h3>
+                <p>Обработка данных, базы данных, API. Скрытая от глаз часть сайта.</p>
+                <ul>
+                    <li><strong>PHP</strong>, <strong>Python</strong>, <strong>Node.js</strong></li>
+                    <li>Базы данных: MySQL, PostgreSQL, MongoDB</li>
+                    <li>Популярные CMS: WordPress, Joomla, 1С-Битрикс</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>🧩 Конструкторы и No-Code</h3>
+                <p>Быстрая сборка без программирования. Готовые блоки и шаблоны.</p>
+                <ul>
+                    <li><strong>Tilda</strong> – красивые лендинги</li>
+                    <li><strong>Webflow</strong> – продвинутая визуальная верстка</li>
+                    <li><strong>Wix</strong>, <strong>Readymag</strong> – drag-and-drop редакторы</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2>🔄 Как всё работает вместе</h2>
+        <p>Когда вы открываете сайт, браузер отправляет запрос на сервер. Сервер обрабатывает его (возможно, обращаясь к базе данных) и возвращает HTML, CSS, JavaScript. Браузер собирает страницу и показывает её вам.</p>
+        <p>Для начинающих проще всего стартовать с изучения <strong>HTML + CSS</strong>, затем добавить <strong>JavaScript</strong>. Если нужен блог – осваивают <strong>WordPress</strong>. А если хочется сделать интернет-магазин без кода, выбирают конструктор.</p>
+    </section>
+
+    <!-- Страница 2: Языки программирования для веба -->
+    <section id="languages" class="page">
+        <h1>📘 Языки, на которых пишут сайты</h1>
+        <p>В веб-разработке десятки языков, но есть ключевые, без которых не обойтись. Ниже таблица самых распространённых.</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Язык</th>
+                    <th>Где используется</th>
+                    <th>Особенность</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>HTML</strong></td>
+                    <td>Структура веб-страниц</td>
+                    <td>Не язык программирования, а язык разметки; базовый для всех сайтов</td>
+                </tr>
+                <tr>
+                    <td><strong>CSS</strong></td>
+                    <td>Дизайн и оформление</td>
+                    <td>Каскадные таблицы стилей; управляет цветами, шрифтами, адаптивностью</td>
+                </tr>
+                <tr>
+                    <td><strong>JavaScript</strong></td>
+                    <td>Интерактивность на фронтенде, сервер (Node.js)</td>
+                    <td>Единственный язык, работающий в браузере; без него не сделать современный интерфейс</td>
+                </tr>
+                <tr>
+                    <td><strong>Python</strong></td>
+                    <td>Бэкенд (Django, Flask), анализ данных</td>
+                    <td>Лаконичный синтаксис; хорош для старта и сложных сервисов</td>
+                </tr>
+                <tr>
+                    <td><strong>PHP</strong></td>
+                    <td>Серверная логика, популярные CMS</td>
+                    <td>На нём работают WordPress, Joomla, Drupal; огромное сообщество</td>
+                </tr>
+                <tr>
+                    <td><strong>SQL</strong></td>
+                    <td>Работа с базами данных</td>
+                    <td>Язык запросов; без него не сохранить пользователей, товары, статьи</td>
+                </tr>
+                <tr>
+                    <td><strong>TypeScript</strong></td>
+                    <td>Строгая типизация для JavaScript</td>
+                    <td>Делает крупные проекты более надёжными; используется с React, Angular</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>🎯 С чего начать изучение</h2>
+        <ol>
+            <li><strong>HTML и CSS</strong> – чтобы понимать, как верстаются страницы.</li>
+            <li><strong>JavaScript</strong> – чтобы сделать сайт живым и отзывчивым.</li>
+            <li><strong>Освоить серверный язык</strong>: Python или PHP (по выбору) – создавать динамические сайты.</li>
+            <li><strong>Базы данных и SQL</strong> – чтобы хранить информацию.</li>
+        </ol>
+        <p>После этого можно углубляться в конкретные фреймворки или CMS.</p>
+    </section>
+
+    <!-- Страница 3: Иллюстрации -->
+    <section id="illustrations" class="page">
+        <h1>🖼️ Иллюстрации технологий веба</h1>
+        <p>Наглядные схемы, помогающие понять архитектуру сайтов и взаимодействие языков. (Все изображения созданы внутри сайта с помощью SVG, никаких внешних файлов не требуется).</p>
+
+        <div class="illustration-box">
+            <!-- Иллюстрация 1: Клиент-серверная модель -->
+            <div class="svg-card">
+                <svg width="280" height="200" viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Клиент -->
+                    <rect x="20" y="30" width="80" height="50" rx="12" fill="#2b5876" opacity="0.9"/>
+                    <text x="60" y="62" text-anchor="middle" fill="white" font-size="16" font-weight="bold">Клиент</text>
+                    <!-- Сервер -->
+                    <rect x="180" y="30" width="80" height="50" rx="12" fill="#4ecdc4" opacity="0.9"/>
+                    <text x="220" y="62" text-anchor="middle" fill="white" font-size="16" font-weight="bold">Сервер</text>
+                    <!-- Стрелки -->
+                    <line x1="100" y1="55" x2="180" y2="55" stroke="#333" stroke-width="3" marker-end="url(#arrow)"/>
+                    <line x1="180" y1="75" x2="100" y2="75" stroke="#333" stroke-width="3" marker-end="url(#arrow)"/>
+                    <defs>
+                        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                            <path d="M0,0 L10,5 L0,10 Z" fill="#333"/>
+                        </marker>
+                    </defs>
+                    <!-- Подписи -->
+                    <text x="60" y="110" text-anchor="middle" fill="#2d3436" font-size="13">Запрос (HTTP)</text>
+                    <text x="220" y="110" text-anchor="middle" fill="#2d3436" font-size="13">Ответ (HTML, CSS, JS)</text>
+                    <!-- База данных -->
+                    <rect x="150" y="130" width="60" height="40" rx="8" fill="#b2bec3"/>
+                    <text x="180" y="155" text-anchor="middle" fill="white" font-size="13" font-weight="bold">БД</text>
+                    <line x1="220" y1="80" x2="180" y2="130" stroke="#636e72" stroke-width="2" stroke-dasharray="4,2"/>
+                </svg>
+                <div class="svg-caption">Модель «Клиент — Сервер — База данных»</div>
+            </div>
+
+            <!-- Иллюстрация 2: Пирамида веб-технологий -->
+            <div class="svg-card">
+                <svg width="300" height="200" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Три слоя -->
+                    <rect x="30" y="130" width="240" height="40" rx="6" fill="#636e72" opacity="0.9"/>
+                    <text x="150" y="158" text-anchor="middle" fill="white" font-size="18" font-weight="bold">HTML / Контент</text>
+                    
+                    <rect x="50" y="90" width="200" height="30" rx="6" fill="#2b5876" opacity="0.9"/>
+                    <text x="150" y="113" text-anchor="middle" fill="white" font-size="16" font-weight="bold">CSS / Дизайн</text>
+                    
+                    <rect x="80" y="45" width="140" height="30" rx="6" fill="#4ecdc4" opacity="0.9"/>
+                    <text x="150" y="67" text-anchor="middle" fill="white" font-size="16" font-weight="bold">JavaScript / Логика</text>
+                    
+                    <!-- Стрелки вверх -->
+                    <path d="M150,170 L150,140" stroke="#333" stroke-width="2" marker-end="url(#arrowSmall)"/>
+                    <path d="M150,120 L150,92" stroke="#333" stroke-width="2" marker-end="url(#arrowSmall)"/>
+                    <defs>
+                        <marker id="arrowSmall" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                            <path d="M0,0 L10,5 L0,10 Z" fill="#333"/>
+                        </marker>
+                    </defs>
+                    <text x="160" y="165" text-anchor="middle" fill="#2d3436" font-size="12">Взаимодействие: сверху вниз (от логики к контенту)</text>
+                </svg>
+                <div class="svg-caption">Слои веб-технологий</div>
+            </div>
+
+            <!-- Иллюстрация 3: Рост использования языков (условно) -->
+            <div class="svg-card">
+                <svg width="260" height="200" viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Горизонтальные бары -->
+                    <text x="0" y="35" fill="#2d3436" font-size="14" font-weight="bold">JS</text>
+                    <rect x="45" y="20" width="160" height="20" rx="5" fill="#f1c40f"/>
+                    <text x="215" y="38" fill="#2d3436" font-size="13">67%</text>
+                    
+                    <text x="0" y="75" fill="#2d3436" font-size="14" font-weight="bold">HTML/CSS</text>
+                    <rect x="45" y="60" width="200" height="20" rx="5" fill="#e67e22"/>
+                    <text x="255" y="78" fill="#2d3436" font-size="13">84%</text>
+                    
+                    <text x="0" y="115" fill="#2d3436" font-size="14" font-weight="bold">Python</text>
+                    <rect x="45" y="100" width="120" height="20" rx="5" fill="#3498db"/>
+                    <text x="175" y="118" fill="#2d3436" font-size="13">52%</text>
+                    
+                    <text x="0" y="155" fill="#2d3436" font-size="14" font-weight="bold">PHP</text>
+                    <rect x="45" y="140" width="140" height="20" rx="5" fill="#9b59b6"/>
+                    <text x="195" y="158" fill="#2d3436" font-size="13">58%</text>
+                    
+                    <text x="0" y="190" fill="#636e72" font-size="11">* Процент разработчиков, использующих технологию (Stack Overflow 2025)</text>
+                </svg>
+                <div class="svg-caption">Популярность языков среди веб-разработчиков</div>
+            </div>
+        </div>
+
+        <p>⬆️ Эти иллюстрации показывают, как организована работа сайта и какие технологии наиболее востребованы сегодня.</p>
+    </section>
+</body>
+</html>
